@@ -1,0 +1,15 @@
+# Dependencias (este sitio no usa ninguna, pero por si acaso)
+node_modules/
+
+# Configuración local de Vercel
+.vercel/
+
+# Basura del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp

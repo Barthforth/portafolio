@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual App — Caso de estudio · Cristhian Alberto Cruz López</title>
+<meta name="description" content="Caso de estudio de Dual App: app Android de notas, agenda y actividades hecha con React Native y Expo, sin conexión y con bloqueo por PIN.">
+<meta name="theme-color" content="#FCFBF9">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dual App — Caso de estudio">
+<meta property="og:description" content="Notas, agenda y rastreador de actividades en React Native. Sin backend, sin cuentas, todo en el dispositivo.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cacl-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">CACL<span>.</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a class="nav-link" href="../#trabajo" data-en="Work">Trabajo</a>
+      <a class="nav-link" href="../#sobre-mi" data-en="About">Sobre mí</a>
+      <a class="nav-link nav-contact" href="../#contacto" data-en="Contact">Contacto</a>
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-lang-toggle aria-label="Switch to English">
+          <span data-lang-label>EN</span>
+        </button>
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#trabajo" data-en="Back to work">← Volver al trabajo</a>
+
+      <h1 data-en="Dual App — Notes, Agenda &amp; Activities">Dual App — Notas, Agenda y Actividades</h1>
+
+      <p class="case-summary" data-en="An Android app I built for myself, and then kept building because I actually used it every day. Three tabs, no accounts, no server: everything lives on the phone.">
+        Una app de Android que hice para mí y que seguí construyendo porque terminé usándola todos los días. Tres pestañas, sin cuentas y sin servidor: todo vive en el teléfono.
+      </p>
+
+      <div class="case-meta">
+        <div>
+          <span data-en="Role">Rol</span>
+          <p data-en="Sole developer">Desarrollador único</p>
+        </div>
+        <div>
+          <span data-en="Stack">Stack</span>
+          <p>React Native, Expo 54, React 19</p>
+        </div>
+        <div>
+          <span data-en="Storage">Almacenamiento</span>
+          <p data-en="AsyncStorage (on-device)">AsyncStorage (en el dispositivo)</p>
+        </div>
+        <div>
+          <span data-en="Code">Código</span>
+          <p><a href="https://github.com/Barthforth/dualapp-Note-Proyect-Calendar" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+
+      <h2 data-en="The problem">El problema</h2>
+      <p data-en="I was splitting the same information across three places: notes in one app, habits in a spreadsheet, and birthdays and deadlines in my head. Every notes app I tried wanted an account, a subscription, or a connection to work. I wanted one app that opened offline and kept everything on my own phone.">
+        Tenía la misma información repartida en tres lugares: notas en una app, hábitos en una hoja de cálculo y los cumpleaños y las entregas en la cabeza. Cada app de notas que probaba pedía cuenta, suscripción o conexión para funcionar. Quería una sola app que abriera sin internet y guardara todo en mi propio teléfono.
+      </p>
+
+      <h2 data-en="What I built">Qué construí</h2>
+      <p data-en="Three tabs, each solving one of those needs:">
+        Tres pestañas, cada una resolviendo una de esas necesidades:
+      </p>
+      <ul class="bullets">
+        <li data-en="Notes — list with title and content, pinned notes (max. 5) and search by title.">
+          Notas — lista con título y contenido, notas fijadas (máximo 5) y búsqueda por título.
+        </li>
+        <li data-en="Activity tracker — weekly habits, either daily or on specific days, with done/not-done marking, streaks, a history of completed items and a weekly compliance chart.">
+          Rastreador de actividad — hábitos semanales, diarios o en días específicos, con marcado hecho/no hecho, rachas, historial de finalizados y una gráfica de cumplimiento semanal.
+        </li>
+        <li data-en="Agenda — my own calendar plus a list view: daily, weekly, dated and yearly tasks (birthdays), countdown, local reminders and Mexican public holidays.">
+          Agenda — calendario propio más vista de lista: tareas diarias, semanales, por fecha y anuales (cumpleaños), cuenta regresiva, recordatorios locales y festivos de México.
+        </li>
+        <li data-en="Profile and security — name, date of birth that adds itself as a yearly reminder, an optional 4-digit PIN and a read-only Google Calendar sync.">
+          Perfil y seguridad — nombre, fecha de nacimiento que se agrega sola como recordatorio anual, PIN opcional de 4 dígitos y sincronización de solo lectura con Google Calendar.
+        </li>
+      </ul>
+
+      <figure>
+        <div class="shots">
+          <img src="../assets/img/dualapp-agenda.jpg" alt="Pantalla de agenda con el calendario del mes y la cuenta regresiva de un festivo" loading="lazy" width="520" height="1115">
+          <img src="../assets/img/dualapp-proyecto.jpg" alt="Rastreador semanal de actividades con días marcados y rachas" loading="lazy" width="520" height="1115">
+          <img src="../assets/img/dualapp-perfil.jpg" alt="Pantalla de perfil y seguridad con el PIN activado" loading="lazy" width="520" height="1115">
+        </div>
+        <figcaption class="shots-caption" data-en="Agenda, activity tracker and the profile screen where the PIN and the calendar sync live.">
+          Agenda, rastreador de actividades y la pantalla de perfil donde viven el PIN y la sincronización de calendario.
+        </figcaption>
+      </figure>
+
+      <h2 data-en="Technical decisions">Decisiones técnicas</h2>
+
+      <h3 data-en="No backend, on purpose">Sin backend, a propósito</h3>
+      <p data-en="Everything persists through AsyncStorage. That removed accounts, sync, servers and privacy policies from the scope in one move — and it made the app work on a plane or with no signal. The trade-off is real and I know it: if you uninstall the app, the data goes with it. For a personal app, that was the right trade.">
+        Todo se persiste con AsyncStorage. Eso eliminó de un golpe cuentas, sincronización, servidores y política de privacidad del alcance y además hizo que la app funcione en un avión o sin señal. La contrapartida es real y la asumo: si desinstalas la app, los datos se van con ella. Para una app personal, era el intercambio correcto.
+      </p>
+      <p data-en="The only external connection is optional and read-only: if you link Google Calendar, the agenda also shows those events. If you don't, the app never talks to a server. Keeping it read-only means a bug of mine can't delete anything in your real calendar.">
+        La única conexión externa es opcional y de solo lectura: si conectas Google Calendar, la agenda también muestra esos eventos. Si no lo conectas, la app nunca habla con un servidor. Que sea de solo lectura significa que un error mío no puede borrar nada de tu calendario real.
+      </p>
+
+      <h3 data-en="The PIN is hashed, and I say what it does not protect">El PIN va con hash, y digo lo que no protege</h3>
+      <p data-en-html="There&#39;s an optional 4-digit PIN that locks the whole app. It&#39;s stored as a SHA-256 hash using &lt;code&gt;expo-crypto&lt;/code&gt;, never in plain text — so reading the stored value doesn&#39;t give you the PIN.">
+        Hay un PIN opcional de 4 dígitos que bloquea toda la app. Se guarda como hash SHA-256 usando <code>expo-crypto</code>, nunca en texto plano, así que leer el valor almacenado no te da el PIN.
+      </p>
+      <div class="callout">
+        <p data-en-html="&lt;strong&gt;Honest note&lt;/strong&gt;, the same one in the repo README: this is an access lock, not data encryption. AsyncStorage keeps content in plain text inside the app folder. Saying so in the documentation was deliberate — a security feature that promises more than it delivers is worse than none at all.">
+          <strong>Nota honesta</strong> y la misma que está en el README del repositorio: esto es un candado de acceso, no cifrado de datos. AsyncStorage guarda el contenido en texto plano dentro de la carpeta de la app. Decirlo en la documentación fue una decisión deliberada: una función de seguridad que promete más de lo que cumple es peor que no tenerla.
+        </p>
+      </div>
+
+      <h3 data-en="Reminders without a server">Recordatorios sin servidor</h3>
+      <p data-en-html="Notifications are scheduled locally with &lt;code&gt;expo-notifications&lt;/code&gt;, so a birthday reminder fires even with no connection. Mexican public holidays are a static table in the code rather than an API call — no network dependency for something that changes once a year.">
+        Las notificaciones se programan localmente con <code>expo-notifications</code>, así que el recordatorio de un cumpleaños se dispara aunque no haya conexión. Los festivos de México son una tabla estática en el código en vez de una llamada a una API: sin dependencia de red para algo que cambia una vez al año.
+      </p>
+
+      <h3 data-en="One place for design tokens">Un solo lugar para los tokens de diseño</h3>
+      <p data-en-html="Colours, weekday names, event icon categories and the neon done/not-done palette all live in a single &lt;code&gt;theme.js&lt;/code&gt;. Changing the accent colour is one edit, not thirty. It&#39;s the same reason this portfolio uses CSS custom properties.">
+        Colores, nombres de días, categorías de íconos de eventos y la paleta neón de hecho/no hecho viven en un solo <code>theme.js</code>. Cambiar el color de acento es una edición, no treinta. Es la misma razón por la que este portafolio usa variables CSS.
+      </p>
+
+      <h2 data-en="How it ships">Cómo se distribuye</h2>
+      <p data-en-html="The project started in Expo Snack and moved to a local project. The APK is built with EAS Build using a &lt;code&gt;preview&lt;/code&gt; profile configured to output &lt;code&gt;.apk&lt;/code&gt; directly — EAS defaults produce &lt;code&gt;.aab&lt;/code&gt;, which the Play Store wants but you can&#39;t sideload. Compiled binaries stay out of the repo and go into a GitHub Release instead.">
+        El proyecto empezó en Expo Snack y se movió a un proyecto local. El APK se compila con EAS Build usando un perfil <code>preview</code> configurado para generar <code>.apk</code> directo: los perfiles por defecto de EAS producen <code>.aab</code>, que es lo que pide la Play Store pero no se puede instalar a mano. Los binarios compilados no se versionan en el repo, se suben como Release de GitHub.
+      </p>
+
+      <h2 data-en="What I learned">Qué aprendí</h2>
+      <ul class="bullets">
+        <li data-en-html="Choosing what &lt;em&gt;not&lt;/em&gt; to build is a technical decision too. Dropping the backend is why the app got finished.">
+          Elegir qué <em>no</em> construir también es una decisión técnica. Quitar el backend es la razón por la que la app se terminó.
+        </li>
+        <li data-en="Hashing a PIN is easy; being clear about what that hash does not protect is the part that matters.">
+          Hashear un PIN es fácil; ser claro sobre lo que ese hash no protege es la parte que importa.
+        </li>
+        <li data-en="Writing the README as I went forced me to justify each decision while I could still change it.">
+          Escribir el README mientras avanzaba me obligó a justificar cada decisión cuando todavía podía cambiarla.
+        </li>
+        <li data-en="Being my own user is the fastest feedback loop I've had: I noticed the friction the same day.">
+          Ser mi propio usuario es el ciclo de retroalimentación más rápido que he tenido: notaba la fricción el mismo día.
+        </li>
+      </ul>
+
+      <h2 data-en="Next steps">Siguientes pasos</h2>
+      <ul class="bullets">
+        <li data-en="Export and import data as a file, so a reinstall doesn't mean starting over.">
+          Exportar e importar los datos como archivo, para que reinstalar no signifique empezar de cero.
+        </li>
+        <li data-en="Encrypt note content on disk, so the PIN protects the data and not just the door.">
+          Cifrar el contenido de las notas en disco, para que el PIN proteja los datos y no solo la puerta.
+        </li>
+        <li data-en="Move the holidays table to a file that can be updated without touching the code.">
+          Mover la tabla de festivos a un archivo que se pueda actualizar sin tocar el código.
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="wrap">
+      <a class="link-arrow" href="skillshare.html" data-en="Next case study: SkillShare">Siguiente caso: SkillShare
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="link-arrow" href="../#contacto" data-en="Get in touch">Hablemos
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Cristhian Alberto Cruz López</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

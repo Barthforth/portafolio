@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillShare — Caso de estudio · Cristhian Alberto Cruz López</title>
+<meta name="description" content="Caso de estudio de SkillShare: sistema de escritorio en C# y Windows Forms con MySQL para que estudiantes publiquen e intercambien servicios.">
+<meta name="theme-color" content="#FCFBF9">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="SkillShare — Caso de estudio">
+<meta property="og:description" content="Sistema de escritorio en C#/.NET con modelo relacional en MySQL y tickets en PDF.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cacl-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">CACL<span>.</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a class="nav-link" href="../#trabajo" data-en="Work">Trabajo</a>
+      <a class="nav-link" href="../#sobre-mi" data-en="About">Sobre mí</a>
+      <a class="nav-link nav-contact" href="../#contacto" data-en="Contact">Contacto</a>
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-lang-toggle aria-label="Switch to English">
+          <span data-lang-label>EN</span>
+        </button>
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#trabajo" data-en="Back to work">← Volver al trabajo</a>
+
+      <h1 data-en="SkillShare — Student skill exchange">SkillShare — Intercambio de habilidades</h1>
+
+      <p class="case-summary" data-en="A desktop system where students publish what they know how to do and find someone who can help them with what they don't. My first project with a relational database behind a real interface.">
+        Un sistema de escritorio donde los estudiantes publican lo que saben hacer y encuentran a alguien que les ayude con lo que no. Mi primer proyecto con una base de datos relacional detrás de una interfaz de verdad.
+      </p>
+
+      <div class="case-meta">
+        <div>
+          <span data-en="Type">Tipo</span>
+          <p data-en="Academic project">Proyecto académico</p>
+        </div>
+        <div>
+          <span data-en="Stack">Stack</span>
+          <p>C#, .NET Framework 4.7.2, Windows Forms</p>
+        </div>
+        <div>
+          <span data-en="Database">Base de datos</span>
+          <p>MySQL · ADO.NET</p>
+        </div>
+        <div>
+          <span data-en="Code">Código</span>
+          <p><a href="https://github.com/Barthforth/SkillShare" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+
+      <h2 data-en="The problem">El problema</h2>
+      <p data-en="In any school there is someone who can fix a laptop, someone who understands object-oriented programming, and someone who designs well. That knowledge moves by word of mouth and stops at the edge of each friend group. The idea was to give it a directory: a student registers a service, another student searches by category and contacts them.">
+        En cualquier escuela hay alguien que sabe reparar una laptop, alguien que entiende programación orientada a objetos y alguien que diseña bien. Ese conocimiento circula de boca en boca y se detiene en el borde de cada grupo de amigos. La idea fue darle un directorio: un estudiante registra un servicio, otro busca por categoría y lo contacta.
+      </p>
+
+      <h2 data-en="What the system does">Qué hace el sistema</h2>
+      <ul class="bullets">
+        <li data-en="Registration and sign-in for students, with a profile panel.">
+          Registro e inicio de sesión de estudiantes, con panel de perfil.
+        </li>
+        <li data-en="Publishing services: name, description, price and location.">
+          Publicación de servicios: nombre, descripción, costo y ubicación.
+        </li>
+        <li data-en="Search filtered by service type, plus a broader search screen for browsing.">
+          Búsqueda filtrada por tipo de servicio, más una pantalla de búsquedas ampliadas para explorar.
+        </li>
+        <li data-en="A list of who provides what, resolved as a join across users, services and the relationship between them.">
+          Listado de quién brinda qué, resuelto como un join entre usuarios, servicios y la relación entre ambos.
+        </li>
+        <li data-en="A PDF receipt generated with iTextSharp when a service is booked.">
+          Generación de un ticket en PDF con iTextSharp cuando se contrata un servicio.
+        </li>
+      </ul>
+
+      <figure class="figure">
+        <img src="../assets/img/skillshare.jpg" alt="Pantalla de inicio de sesión de SkillShare" loading="lazy">
+        <figcaption data-en="Sign-in screen. The visual design is the weakest part of the project and I know it — the work went into the data model.">
+          Pantalla de inicio de sesión. El diseño visual es la parte más débil del proyecto y lo sé: el trabajo se fue al modelo de datos.
+        </figcaption>
+      </figure>
+
+      <h2 data-en="Technical decisions">Decisiones técnicas</h2>
+
+      <h3 data-en="A relational model, not one big table">Un modelo relacional, no una tabla gigante</h3>
+      <p data-en="Users, providers and services are separate tables, connected by an intermediate table for the many-to-many relationship: one student can offer several services and one service can be offered by several students. The listing screen resolves that with a join instead of duplicating names in every row.">
+        Usuarios, proveedores y servicios son tablas separadas, conectadas por una tabla intermedia para la relación muchos a muchos: un estudiante puede ofrecer varios servicios y un servicio puede ser ofrecido por varios estudiantes. La pantalla de listado resuelve eso con un join en vez de duplicar nombres en cada fila.
+      </p>
+
+      <h3 data-en="Parameterized queries from day one">Consultas parametrizadas desde el principio</h3>
+      <p data-en-html="Every query that takes user input uses parameters (&lt;code&gt;@correo&lt;/code&gt;, &lt;code&gt;@nom&lt;/code&gt;) instead of string concatenation. It costs nothing to write it that way and it closes the door on the most common way of breaking a system like this.">
+        Toda consulta que recibe entrada del usuario usa parámetros (<code>@correo</code>, <code>@nom</code>) en vez de concatenar cadenas. No cuesta nada escribirlo así y cierra la puerta a la forma más común de romper un sistema como este.
+      </p>
+
+      <h3 data-en="Data access in its own class">El acceso a datos en su propia clase</h3>
+      <p data-en="Connection, queries, inserts, updates and deletes live in a single data-access class instead of being scattered across each form's event handlers. The forms ask for data; they don't know how it's fetched.">
+        Conexión, consultas, inserciones, actualizaciones y bajas viven en una sola clase de acceso a datos en vez de estar repartidas por los manejadores de eventos de cada formulario. Los formularios piden datos; no saben cómo se obtienen.
+      </p>
+
+      <h3 data-en="PDF as the deliverable">El PDF como comprobante</h3>
+      <p data-en="A booking isn't just a database row: the student gets a document with the provider's name, the service, the description, the price and the building. iTextSharp writes it to a file the user can keep or print.">
+        Contratar no es solo una fila en la base de datos: el estudiante se lleva un documento con el nombre de quien brinda el servicio, el servicio, la descripción, el precio y el edificio. iTextSharp lo escribe en un archivo que el usuario puede guardar o imprimir.
+      </p>
+
+      <h2 data-en="What I'd do differently">Qué haría diferente</h2>
+      <p data-en="This is the project where I learned the most by seeing what breaks outside my own machine:">
+        Este es el proyecto donde más aprendí al ver qué se rompe fuera de mi propia máquina:
+      </p>
+      <ul class="bullets">
+        <li data-en-html="&lt;strong&gt;Absolute paths.&lt;/strong&gt; Images and sounds point at &lt;code&gt;C:\Users\...&lt;/code&gt;. On any other computer the app opens with empty boxes. Today those go in a folder relative to the executable, as embedded resources.">
+          <strong>Rutas absolutas.</strong> Las imágenes y sonidos apuntan a <code>C:\Users\…</code>. En cualquier otra computadora la app abre con recuadros vacíos. Hoy eso va en una carpeta relativa al ejecutable, como recursos embebidos.
+        </li>
+        <li data-en-html="&lt;strong&gt;Connection string in the code.&lt;/strong&gt; It belongs in &lt;code&gt;App.config&lt;/code&gt; so credentials can change without recompiling — and so they never end up in a public repository.">
+          <strong>Cadena de conexión en el código.</strong> Va en <code>App.config</code> para que las credenciales cambien sin recompilar y para que nunca terminen en un repositorio público.
+        </li>
+        <li data-en-html="&lt;strong&gt;Passwords.&lt;/strong&gt; They should be stored hashed with a salt, the way I later did the PIN in &lt;a href=&quot;dual-app.html&quot;&gt;Dual App&lt;/a&gt;. That lesson came from this project.">
+          <strong>Contraseñas.</strong> Deben guardarse con hash y salt, como después hice con el PIN en <a href="dual-app.html">Dual App</a>. Esa lección salió de este proyecto.
+        </li>
+        <li data-en-html="&lt;strong&gt;Naming.&lt;/strong&gt; Mixed Spanish and English, typos carried into method names, leftover empty classes. Naming is documentation, and inconsistent naming costs time later.">
+          <strong>Nomenclatura.</strong> Español e inglés mezclados, erratas heredadas en nombres de métodos, clases vacías que quedaron ahí. Nombrar es documentar y nombrar inconsistente cuesta tiempo después.
+        </li>
+      </ul>
+
+      <div class="callout">
+        <p data-en="I'm leaving this list here on purpose. Anyone reviewing the repository is going to find these things — I'd rather show that I can spot them myself than pretend the project came out perfect.">
+          Dejo esta lista a propósito. Quien revise el repositorio va a encontrar estas cosas: prefiero demostrar que las identifico yo mismo a fingir que el proyecto salió perfecto.
+        </p>
+      </div>
+
+      <h2 data-en="Result">Resultado</h2>
+      <p data-en="A working system with around 2,700 lines of C# that covers the full loop: register, publish, search, book and get a receipt. More importantly, it's where relational modelling stopped being a diagram on the board for me and turned into something a screen depends on.">
+        Un sistema funcional de alrededor de 2,700 líneas de C# que cubre el ciclo completo: registrarse, publicar, buscar, contratar y obtener un comprobante. Más importante: es donde el modelado relacional dejó de ser un diagrama en el pizarrón y se convirtió en algo de lo que depende una pantalla.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="wrap">
+      <a class="link-arrow" href="dual-app.html" data-en="Next case study: Dual App">Siguiente caso: Dual App
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="link-arrow" href="../#contacto" data-en="Get in touch">Hablemos
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Cristhian Alberto Cruz López</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

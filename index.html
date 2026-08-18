@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristhian Alberto Cruz López — Desarrollador de software</title>
+<meta name="description" content="Portafolio de Cristhian Alberto Cruz López, estudiante de Ingeniería en Desarrollo de Software Multiplataforma en Puebla, México. Proyectos en React Native, C#/.NET y bases de datos relacionales.">
+<meta name="author" content="Cristhian Alberto Cruz López">
+<meta name="theme-color" content="#FCFBF9">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cristhian Alberto Cruz López — Desarrollador de software">
+<meta property="og:description" content="Proyectos en React Native, C#/.NET y bases de datos relacionales. Puebla, México.">
+<meta property="og:image" content="https://portafolio-cacl-v21.vercel.app/assets/img/cristhian.jpg">
+<meta property="og:url" content="https://portafolio-cacl-v21.vercel.app/">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://portafolio-cacl-v21.vercel.app/">
+
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script>
+  /* Aplica el tema antes de pintar para evitar el parpadeo blanco. */
+  (function () {
+    try {
+      var t = localStorage.getItem('cacl-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Cristhian Alberto Cruz López",
+  "jobTitle": "Desarrollador de software",
+  "email": "mailto:cristhianalbertocl18@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Puebla", "addressCountry": "MX" },
+  "sameAs": [
+    "https://github.com/Barthforth",
+    "https://www.linkedin.com/in/cristhian-alberto-c-42501b3b4"
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">CACL<span>.</span></a>
+
+    <nav class="site-nav" aria-label="Principal" data-en-aria="Main" >
+      <a class="nav-link" href="#trabajo" data-en="Work">Trabajo</a>
+      <a class="nav-link" href="#stack" data-en="Stack">Stack</a>
+      <a class="nav-link" href="#sobre-mi" data-en="About">Sobre mí</a>
+      <a class="nav-link nav-contact" href="#contacto" data-en="Contact">Contacto</a>
+
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-lang-toggle aria-label="Switch to English">
+          <span data-lang-label>EN</span>
+        </button>
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="mono" data-en="Software developer · Puebla, Mexico">Desarrollador de software · Puebla, México</span>
+        </div>
+
+        <h1>
+          <span>Cristhian Alberto</span>
+          <span class="surname">Cruz López</span>
+        </h1>
+
+        <p class="hero-role" data-en="Software developer focused on mobile apps and relational databases.">
+          Desarrollador de software enfocado en aplicaciones móviles y bases de datos relacionales.
+        </p>
+
+        <p class="hero-lead" data-en="I'm studying Multiplatform Software Development Engineering at Universidad Tecnológica de Puebla. I build things that run on real devices: an offline notes and agenda app in React Native and a desktop system in C# with MySQL behind it.">
+          Estudiante de Ingeniería en Desarrollo de Software Multiplataforma en la Universidad Tecnológica de Puebla. Construyo cosas que funcionan en dispositivos reales: una app de notas y agenda sin conexión en React Native y un sistema de escritorio en C# con MySQL detrás.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#trabajo" data-en="See projects">Ver proyectos</a>
+          <a class="btn btn-ghost" href="cv/Cristhian_Alberto_Cruz_Lopez_CV.pdf" download data-en="Download CV">Descargar CV</a>
+        </div>
+
+        <div class="hero-links">
+          <a href="https://github.com/Barthforth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/cristhian-alberto-c-42501b3b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:cristhianalbertocl18@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <img src="assets/img/cristhian.jpg" alt="Retrato de Cristhian Alberto Cruz López" width="460" height="575">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRABAJO ============ -->
+  <section class="section" id="trabajo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-en="Selected work">Trabajo seleccionado</h2>
+        <p class="section-note" data-en="Three projects I can show and explain end to end. Two include a case study with the technical decisions behind them.">
+          Tres proyectos que puedo mostrar y explicar de principio a fin. Dos incluyen un caso de estudio con las decisiones técnicas detrás.
+        </p>
+      </div>
+
+      <div class="project-list">
+
+        <!-- 01 -->
+        <article class="project reveal">
+          <div class="project-index">01</div>
+
+          <div>
+            <h3 class="project-title">
+              <a href="proyectos/dual-app.html" data-en="Dual App — Notes, Agenda &amp; Activities">Dual App — Notas, Agenda y Actividades</a>
+            </h3>
+            <p class="project-desc" data-en="Personal Android app with three tabs: notes with pinning and search, a weekly habit tracker with streaks and an agenda with its own calendar, local reminders and Mexican holidays. It works offline, locks behind an optional SHA-256 hashed PIN and can pull events from Google Calendar read-only.">
+              App personal para Android con tres pestañas: notas con fijado y búsqueda, un rastreador semanal de hábitos con rachas y una agenda con calendario propio, recordatorios locales y festivos de México. Funciona sin conexión, se bloquea con un PIN opcional guardado como hash SHA-256 y puede leer los eventos de Google Calendar.
+            </p>
+            <div class="tag-row">
+              <span class="tag">React Native</span>
+              <span class="tag">Expo</span>
+              <span class="tag">AsyncStorage</span>
+              <span class="tag">expo-crypto</span>
+              <span class="tag">expo-notifications</span>
+              <span class="tag">Google Calendar</span>
+            </div>
+            <div class="link-row">
+              <a class="link-arrow" href="proyectos/dual-app.html" data-en="Case study">Caso de estudio
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+              </a>
+              <a class="link-arrow" href="https://github.com/Barthforth/dualapp-Note-Proyect-Calendar" target="_blank" rel="noopener" data-en="Code">Código
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-thumb full-bleed">
+            <img src="assets/img/dualapp-thumb.jpg" alt="Pantallas de agenda y rastreador de actividades de Dual App" loading="lazy" width="1200" height="900">
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="project reveal">
+          <div class="project-index">02</div>
+
+          <div>
+            <h3 class="project-title">
+              <a href="proyectos/skillshare.html" data-en="SkillShare — Student skill exchange">SkillShare — Intercambio de habilidades</a>
+            </h3>
+            <p class="project-desc" data-en="Desktop system where students publish and find services from other students. Relational model in MySQL with parameterized ADO.NET queries, filtered search by service type and PDF receipt generation with iTextSharp.">
+              Sistema de escritorio donde estudiantes publican y encuentran servicios de otros estudiantes. Modelo relacional en MySQL con consultas parametrizadas en ADO.NET, búsqueda filtrada por tipo de servicio y generación de tickets en PDF con iTextSharp.
+            </p>
+            <div class="tag-row">
+              <span class="tag">C#</span>
+              <span class="tag">.NET Framework 4.7.2</span>
+              <span class="tag">Windows Forms</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">iTextSharp</span>
+            </div>
+            <div class="link-row">
+              <a class="link-arrow" href="proyectos/skillshare.html" data-en="Case study">Caso de estudio
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+              </a>
+              <a class="link-arrow" href="https://github.com/Barthforth/SkillShare" target="_blank" rel="noopener" data-en="Code">Código
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-thumb">
+            <img src="assets/img/skillshare.jpg" alt="Pantalla de inicio de sesión de SkillShare" loading="lazy">
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="project reveal">
+          <div class="project-index">03</div>
+
+          <div>
+            <h3 class="project-title" data-en="PROYECTO2 — Mobile interface with App Inventor">PROYECTO2 — Interfaz móvil con App Inventor</h3>
+            <p class="project-desc" data-en="Academic exercise in MIT App Inventor: a mobile interface that mimics the behaviour of a real phone, plus a functional calculator. Built entirely with visual blocks — my first contact with event-driven logic and mobile screen state.">
+              Ejercicio académico en MIT App Inventor: una interfaz móvil que imita el comportamiento de un teléfono real, además de una calculadora funcional. Construido por completo con bloques visuales; fue mi primer contacto con la lógica orientada a eventos y el estado de pantallas móviles.
+            </p>
+            <div class="tag-row">
+              <span class="tag">MIT App Inventor</span>
+              <span class="tag">Android</span>
+              <span class="tag" data-en="Visual blocks">Bloques visuales</span>
+            </div>
+            <p class="mono" data-en="Academic project · source file available on request">Proyecto académico · archivo fuente disponible a solicitud</p>
+          </div>
+
+          <div class="project-thumb">
+            <img src="assets/img/appinventor.jpg" alt="Pantalla del proyecto en MIT App Inventor" loading="lazy">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-en="Stack">Stack</h2>
+        <p class="section-note" data-en="What I've actually built with, grouped by what it's for.">
+          Con lo que he construido de verdad, agrupado por para qué sirve.
+        </p>
+      </div>
+
+      <div class="stack-grid reveal">
+        <div class="stack-group">
+          <h3 data-en="Languages">Lenguajes</h3>
+          <ul>
+            <li>Python</li>
+            <li>C#</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h3 data-en="Mobile &amp; web">Móvil y web</h3>
+          <ul>
+            <li>React Native</li>
+            <li>Expo / EAS Build</li>
+            <li>Node.js + Express</li>
+            <li>HTML y CSS</li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h3 data-en="Databases">Bases de datos</h3>
+          <ul>
+            <li>MySQL</li>
+            <li>MariaDB</li>
+            <li>SQL Server</li>
+            <li data-en="Relational modelling">Modelado relacional</li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h3 data-en="Tools &amp; practices">Herramientas y prácticas</h3>
+          <ul>
+            <li>Git y GitHub</li>
+            <li>Visual Studio / VS Code</li>
+            <li data-en="Object-oriented programming">Programación orientada a objetos</li>
+            <li data-en="Requirements gathering">Levantamiento de requerimientos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="section" id="sobre-mi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-en="About">Sobre mí</h2>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="about-body">
+          <p data-en="I'm in the seventh term of a Software Development Engineering degree at Universidad Tecnológica de Puebla. Most of what I know came from finishing projects: deciding how to store data, why a PIN should be hashed instead of saved in plain text and what to do when a query returns something different from what you expected.">
+            Curso el séptimo cuatrimestre de Ingeniería en Desarrollo de Software en la Universidad Tecnológica de Puebla. Casi todo lo que sé salió de terminar proyectos: decidir cómo guardar los datos, por qué un PIN se guarda con hash y no en texto plano y qué hacer cuando una consulta devuelve algo distinto de lo que esperabas.
+          </p>
+          <p data-en="Right now I'm looking for a company where I can contribute to real projects, work with people who know more than me and keep growing in backend and mobile development.">
+            Ahora busco una empresa donde aportar en proyectos reales, trabajar con gente que sepa más que yo y seguir creciendo en desarrollo backend y móvil.
+          </p>
+          <p data-en="Outside of code, what I bring is teamwork, asking questions early instead of getting stuck and finishing what I start.">
+            Fuera del código, lo que aporto es trabajo en equipo, preguntar a tiempo en vez de quedarme atorado y terminar lo que empiezo.
+          </p>
+        </div>
+
+        <dl class="fact-list">
+          <div class="fact">
+            <dt data-en="Location">Ubicación</dt>
+            <dd data-en="Puebla, Mexico">Puebla, México</dd>
+          </div>
+          <div class="fact">
+            <dt data-en="Education">Formación</dt>
+            <dd data-en="Multiplatform Software Development Engineering — Universidad Tecnológica de Puebla · 7th term">Ingeniería en Desarrollo de Software Multiplataforma — Universidad Tecnológica de Puebla · 7.º cuatrimestre</dd>
+          </div>
+          <div class="fact">
+            <dt data-en="Focus">Enfoque</dt>
+            <dd data-en="Mobile apps and relational databases">Aplicaciones móviles y bases de datos relacionales</dd>
+          </div>
+          <div class="fact">
+            <dt data-en="Looking for">Busco</dt>
+            <dd data-en="Junior developer role">Posición de desarrollador junior</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="section contact" id="contacto">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-en="Get in touch">Hablemos</h2>
+        <p class="section-note" data-en="The fastest way to reach me is email. I reply to everything.">
+          La vía más rápida es el correo. Respondo todo.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <a class="contact-cta" href="mailto:cristhianalbertocl18@gmail.com">cristhianalbertocl18@gmail.com</a>
+
+        <div class="contact-meta">
+          <a href="tel:+522215814854">+52 221 581 4854</a>
+          <a href="https://www.linkedin.com/in/cristhian-alberto-c-42501b3b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Barthforth" target="_blank" rel="noopener">GitHub</a>
+          <a href="cv/Cristhian_Alberto_Cruz_Lopez_CV.pdf" download data-en="Download CV (PDF)">Descargar CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Cristhian Alberto Cruz López</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
