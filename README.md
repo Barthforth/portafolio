@@ -99,6 +99,9 @@ servidores corren Linux y ahí sí distinguen mayúsculas. Un archivo llamado
 
 ## Publicar
 
+El sitio está en Vercel, conectado a este repositorio: cada cambio que llega a
+`main` se publica solo.
+
 Cualquier hosting estático sirve. Sube la carpeta completa; no hay comando
 de build.
 
