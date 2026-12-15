@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portafolio-cacl-v21.vercel.app/sitemap.xml
+Sitemap: https://portafolio-cacl-v22.vercel.app/sitemap.xml
