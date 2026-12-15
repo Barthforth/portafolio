@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POS Miscelánea — Caso de estudio · Cristhian Alberto Cruz López</title>
+<meta name="description" content="Caso de estudio de POS Miscelánea: punto de venta sin conexión para una tienda de abarrotes, hecho con Python, FastAPI y SQLite.">
+<meta name="theme-color" content="#FCFBF9">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="POS Miscelánea — Caso de estudio">
+<meta property="og:description" content="Caja, inventario, fiado, reportes y factura global para una miscelánea. Funciona sin internet.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cacl-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">CACL<span>.</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a class="nav-link" href="../#trabajo" data-en="Work">Trabajo</a>
+      <a class="nav-link" href="../#sobre-mi" data-en="About">Sobre mí</a>
+      <a class="nav-link nav-contact" href="../#contacto" data-en="Contact">Contacto</a>
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-lang-toggle aria-label="Switch to English">
+          <span data-lang-label>EN</span>
+        </button>
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#trabajo" data-en="Back to work">← Volver al trabajo</a>
+
+      <h1 data-en="POS Miscelánea — Offline point of sale">POS Miscelánea — Punto de venta sin conexión</h1>
+
+      <p class="case-summary" data-en="A point of sale for a corner store in Mexico. It runs on a laptop in the shop, keeps selling without internet and covers everything from the barcode to preparing the consolidated tax invoice (factura global) for the SAT.">
+        Un punto de venta para una tienda de abarrotes en México. Corre en una laptop de la tienda, sigue cobrando sin internet y cubre desde el código de barras hasta la preparación de la factura global para el SAT.
+      </p>
+
+      <div class="case-meta">
+        <div>
+          <span data-en="Type">Tipo</span>
+          <p data-en="Own project, about to enter its pilot">Proyecto propio, por entrar a piloto</p>
+        </div>
+        <div>
+          <span data-en="Stack">Stack</span>
+          <p>Python, FastAPI, SQLAlchemy, Jinja2</p>
+        </div>
+        <div>
+          <span data-en="Database">Base de datos</span>
+          <p>SQLite (WAL) · Alembic</p>
+        </div>
+        <div>
+          <span data-en="Code">Código</span>
+          <p><a href="https://github.com/Barthforth/pos-miscelanea" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+
+      <h2 data-en="The problem">El problema</h2>
+      <p data-en="A corner store sells fast, by the piece and by the kilo, gives credit to regulars and also has to keep VAT apart: some products carry 16% and others 0%. If the internet goes down, the line doesn&#x27;t wait. And when the month closes, the accountant needs figures that match what was actually collected.">
+        Una miscelánea cobra rápido, vende por pieza y por kilo, fía a clientes conocidos y además tiene que separar el IVA: unos productos llevan 16 % y otros 0 %. Si el internet se cae, la fila no espera. Y al cerrar el mes, el contador necesita cifras que cuadren con lo que de verdad se cobró.
+      </p>
+
+      <h2 data-en="What the system does">Qué hace el sistema</h2>
+      <ul class="bullets">
+        <li data-en="Checkout with barcode scanner, sales by weight, tickets on hold and split payments.">
+          Caja con lector de código de barras, venta a granel, tickets en espera y pago mixto.
+        </li>
+        <li data-en="Shifts with a blind close: the cashier counts the cash before seeing how much there should be.">
+          Turnos con corte a ciegas: quien cobra cuenta el efectivo antes de ver cuánto debería haber.
+        </li>
+        <li data-en="Inventory, shrinkage and purchases read from the supplier&#x27;s XML invoice.">
+          Inventario, mermas y compras leídas del XML de la factura del proveedor.
+        </li>
+        <li data-en="Store credit accounts with a limit, payments and balance per customer.">Cuentas de fiado con límite, abonos y saldo por cliente.</li>
+        <li data-en="Reports, monthly figures to support the accountant and the CFDI 4.0 consolidated invoice.">
+          Reportes, cálculo mensual de apoyo para el contador y factura global CFDI 4.0.
+        </li>
+        <li data-en="Read-only access from a phone over the shop&#x27;s Wi-Fi.">
+          Consulta desde el celular por el Wi-Fi de la tienda, solo de lectura.
+        </li>
+      </ul>
+
+      <figure class="figure">
+        <img src="../assets/img/pos-caja.jpg" alt="Pantalla de caja con tres productos, uno vendido por kilo, y el total a cobrar" loading="lazy" width="1400" height="736">
+        <figcaption data-en="The checkout. The cursor stays in the scan field so you can sell without touching the mouse. Test data.">
+          La caja. El cursor vive en el campo de escaneo para cobrar sin tocar el ratón. Los datos son de prueba.
+        </figcaption>
+      </figure>
+
+      <h2 data-en="Technical decisions">Decisiones técnicas</h2>
+
+      <h3 data-en="Money is stored as whole cents">El dinero se guarda en centavos enteros</h3>
+      <p data-en-html="Amounts are cents and quantities are thousandths, always integers. The money helper rejects a &lt;code&gt;float&lt;/code&gt; instead of silently rounding it. VAT is split per ticket by subtracting the base from the total, so base plus tax always equals what the customer paid.">
+        Los importes son centavos y las cantidades milésimas, siempre enteros. La función que maneja dinero rechaza un <code>float</code> en vez de redondearlo en silencio. El IVA se separa por ticket restando la base al total, así que base más impuesto siempre da lo que pagó el cliente.
+      </p>
+
+      <h3 data-en="A closed sale is frozen">Lo cobrado se congela</h3>
+      <p data-en="Price, cost and VAT split are saved at checkout. If a price changes tomorrow, yesterday&#x27;s sales don&#x27;t move. A sale is never edited or deleted: it is cancelled with the owner&#x27;s PIN and a reason.">
+        Precio, costo y desglose de IVA quedan guardados al cobrar. Si mañana cambia el precio, las ventas de ayer no se mueven. Una venta no se edita ni se borra: se cancela con PIN del dueño y un motivo.
+      </p>
+
+      <h3 data-en="The system doesn&#x27;t guess taxes">El sistema no adivina impuestos</h3>
+      <p data-en="The VAT rate is required and has no default. A person enters it, and a separate flag records when the accountant confirms it. An assumed value would have been more convenient, but a mistake there repeats itself in every sale.">
+        La tasa de IVA es obligatoria y no tiene valor por defecto. La captura una persona y hay una marca aparte para cuando el contador la confirma. Un valor supuesto habría sido más cómodo, pero un error ahí se repite en cada venta.
+      </p>
+
+      <h3 data-en="Never issuing the same invoice twice">No timbrar dos veces la misma factura</h3>
+      <p data-en="The hard case isn&#x27;t losing the connection, it&#x27;s losing it right after sending: you can&#x27;t tell whether the invoice exists. It stays “to be verified” and the system looks up its number before allowing another attempt.">
+        El caso difícil no es que falle el internet, sino que se corte después de enviar: no se sabe si la factura existe. Ahí queda «por verificar» y el sistema busca su folio antes de permitir otro envío.
+      </p>
+
+      <h3 data-en="The phone can only read">El celular solo puede leer</h3>
+      <p data-en="Any device other than the checkout laptop can only reach the read-only screens. A middleware decides that before any route runs, not a hidden button, and it asks for a password separate from the checkout PIN.">
+        Cualquier equipo que no sea la laptop de la caja solo llega a las pantallas de consulta. Lo decide un middleware antes de entrar a las rutas, no un botón escondido, y pide una contraseña distinta al PIN de la caja.
+      </p>
+
+      <figure>
+        <div class="shots">
+          <img src="../assets/img/pos-hoy.jpg" alt="Ventas de hoy y turno abierto vistos desde el celular" loading="lazy" width="520" height="1115">
+          <img src="../assets/img/pos-ventas.jpg" alt="Lista de tickets del día en el celular" loading="lazy" width="520" height="1115">
+          <img src="../assets/img/pos-reportes.jpg" alt="Reporte de los últimos siete días en el celular" loading="lazy" width="520" height="1115">
+        </div>
+        <figcaption class="shots-caption" data-en="Today, the day&#x27;s tickets and the weekly report on a phone. Test data.">
+          Hoy, tickets del día y reporte semanal desde el celular. Datos de prueba.
+        </figcaption>
+      </figure>
+
+      <h2 data-en="How it was built">Cómo se hizo</h2>
+      <p data-en="I built it with the help of Claude Code, in 16 phases. Each one was explained, coded, tested and reviewed before moving on. Decisions are written down in a log inside the repository along with their status: approved, proposed or waiting for the accountant to confirm.">
+        Lo desarrollé con ayuda de Claude Code, en 16 fases. Cada una se explicó, se programó, se probó y se revisó antes de pasar a la siguiente. Las decisiones quedaron escritas en una bitácora dentro del repositorio, con su estado: aprobada, propuesta o pendiente de confirmar con el contador.
+      </p>
+
+      <h2 data-en="What&#x27;s missing">Qué falta</h2>
+      <ul class="bullets">
+        <li data-en-html="&lt;strong&gt;The pilot.&lt;/strong&gt; It isn&#x27;t selling in the shop yet. The plan is to run it for seven days next to the current method and compare every daily close.">
+          <strong>El piloto.</strong> Todavía no cobra en la tienda. El plan es usarlo siete días junto al método actual y comparar el cierre de cada día.
+        </li>
+        <li data-en-html="&lt;strong&gt;Real invoicing.&lt;/strong&gt; The Facturama connection has only been tested in simulated mode.">
+          <strong>El timbrado real.</strong> La conexión con Facturama solo está probada en modo simulado.
+        </li>
+        <li data-en-html="&lt;strong&gt;The hardware.&lt;/strong&gt; Printer and scale support is coded but not tested with physical devices.">
+          <strong>Los equipos.</strong> La impresora y la báscula están programadas, pero no probadas con aparatos físicos.
+        </li>
+        <li data-en-html="&lt;strong&gt;The accountant&#x27;s sign-off&lt;/strong&gt; on the rates and the tax rules marked as proposed.">
+          <strong>El visto bueno del contador</strong> sobre las tasas y las reglas fiscales marcadas como propuesta.
+        </li>
+      </ul>
+
+      <h2 data-en="Result">Resultado</h2>
+      <p data-en="A system of nearly 14,000 lines of Python with 456 automated tests that runs entirely on one laptop, with no cloud dependency. The next step is the one that counts: seeing how it holds up with a real line of customers.">
+        Un sistema de casi 14,000 líneas de Python con 456 pruebas automáticas, que funciona completo en una laptop sin depender de la nube. El siguiente paso es el que importa: ver cómo aguanta una fila de verdad.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="wrap">
+      <a class="link-arrow" href="dual-app.html" data-en="Next case study: Dual App">Siguiente caso: Dual App
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="link-arrow" href="../#contacto" data-en="Get in touch">Hablemos
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Cristhian Alberto Cruz López</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

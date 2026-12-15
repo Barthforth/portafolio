@@ -6,9 +6,11 @@ Portafolio personal de desarrollador de software. HTML, CSS y JavaScript sin
 frameworks ni build: 500 KB en total, español e inglés, modo claro y oscuro,
 y cero violaciones de WCAG 2.1 AA en ambos temas.
 
-Incluye casos de estudio de dos proyectos, con el problema, las decisiones
+Incluye casos de estudio de tres proyectos, con el problema, las decisiones
 técnicas y lo que haría diferente:
 
+- [POS Miscelánea](proyectos/pos-miscelanea.html) — punto de venta sin conexión en
+  Python, FastAPI y SQLite.
 - [Dual App](proyectos/dual-app.html) — app Android de notas, agenda y actividades
   en React Native y Expo.
 - [SkillShare](proyectos/skillshare.html) — sistema de escritorio en C# y .NET
@@ -26,8 +28,9 @@ por atributos `data-en` en lugar de un archivo de diccionario aparte.
 ├── index.html                  Página principal
 ├── favicon.svg
 ├── proyectos/
-│   ├── dual-app.html           Caso de estudio 1
-│   └── skillshare.html         Caso de estudio 2
+│   ├── pos-miscelanea.html     Caso de estudio 1
+│   ├── dual-app.html           Caso de estudio 2
+│   └── skillshare.html         Caso de estudio 3
 ├── assets/
 │   ├── css/style.css           Todo el diseño (tokens al inicio)
 │   ├── js/main.js              Tema, idioma, revelado al scroll
