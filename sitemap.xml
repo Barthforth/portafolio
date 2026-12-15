@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://portafolio-cacl-v22.vercel.app/</loc><priority>1.0</priority></url>
   <url><loc>https://portafolio-cacl-v22.vercel.app/proyectos/pos-miscelanea.html</loc><priority>0.8</priority></url>
+  <url><loc>https://portafolio-cacl-v22.vercel.app/proyectos/ascenso.html</loc><priority>0.8</priority></url>
   <url><loc>https://portafolio-cacl-v22.vercel.app/proyectos/dual-app.html</loc><priority>0.8</priority></url>
   <url><loc>https://portafolio-cacl-v22.vercel.app/proyectos/skillshare.html</loc><priority>0.8</priority></url>
 </urlset>

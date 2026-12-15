@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascenso — Caso de estudio · Cristhian Alberto Cruz López</title>
+<meta name="description" content="Caso de estudio de Ascenso: app de entrenamiento para Android con niveles y rangos, hecha con React Native, TypeScript y SQLite.">
+<meta name="theme-color" content="#FCFBF9">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ascenso — Caso de estudio">
+<meta property="og:description" content="Entrenar es subir de nivel: registro de series, mapa de volumen y rangos que se ganan con pruebas físicas.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cacl-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">CACL<span>.</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a class="nav-link" href="../#trabajo" data-en="Work">Trabajo</a>
+      <a class="nav-link" href="../#sobre-mi" data-en="About">Sobre mí</a>
+      <a class="nav-link nav-contact" href="../#contacto" data-en="Contact">Contacto</a>
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-lang-toggle aria-label="Switch to English">
+          <span data-lang-label>EN</span>
+        </button>
+        <button class="tool-btn" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#trabajo" data-en="Back to work">← Volver al trabajo</a>
+
+      <h1 data-en="Ascenso — Strength training with ranks">Ascenso — Entrenamiento con rangos</h1>
+
+      <p class="case-summary" data-en="An Android app where training means levelling up. It logs your sets, tells you what you are neglecting and only lets you rank up if you pass a real physical test. It works offline.">
+        Una app de Android donde entrenar es subir de nivel. Registra tus series, te dice qué estás descuidando y solo te deja subir de rango si pasas una prueba física real. Funciona sin internet.
+      </p>
+
+      <div class="case-meta">
+        <div>
+          <span data-en="Type">Tipo</span>
+          <p data-en="Own project, not published yet">Proyecto propio, aún sin publicar</p>
+        </div>
+        <div>
+          <span data-en="Stack">Stack</span>
+          <p>TypeScript, React Native, Expo 57</p>
+        </div>
+        <div>
+          <span data-en="Database">Base de datos</span>
+          <p>SQLite · Drizzle · Supabase (Postgres)</p>
+        </div>
+        <div>
+          <span data-en="Code">Código</span>
+          <p data-en="Private repository">Repositorio privado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+
+      <h2 data-en="The problem">
+        El problema
+      </h2>
+
+      <p data-en="Workout apps count kilos, but they rarely tell you what you are neglecting or whether today is the day to add weight. And the ones built on streaks tend to punish rest. I wanted an app that turns effort into visible progress without pushing anyone to overtrain.">
+        Las apps de entrenamiento cuentan kilos, pero casi nunca dicen qué estás dejando de lado ni si hoy toca subir el peso. Y las que usan rachas suelen castigar el descanso. Quería una app que convirtiera el esfuerzo en progreso visible sin empujar a nadie a entrenar de más.
+      </p>
+
+      <h2 data-en="What the app does">
+        Qué hace la app
+      </h2>
+
+      <ul class="bullets">
+        <li data-en="Set-by-set workout logging with a rest timer, personal records and a plate calculator.">
+          Registro de entrenamientos serie por serie, con cronómetro de descanso, récords y calculadora de discos.
+        </li>
+        <li data-en="Experience, levels and five attributes that grow with each type of exercise.">
+          Experiencia, niveles y cinco atributos que suben según el tipo de ejercicio.
+        </li>
+        <li data-en="Ranks from E to S, earned only by passing physical tests, not by piling up points.">
+          Rangos de la E a la S que solo se ganan pasando pruebas físicas, no acumulando puntos.
+        </li>
+        <li data-en="A volume map: how your work is split, what is out of balance and what you haven&#x27;t trained in weeks.">
+          Mapa de volumen: cómo se reparte el trabajo, qué está descompensado y qué llevas semanas sin tocar.
+        </li>
+        <li data-en="Daily quests, achievements and reminders that stay quiet on rest days.">
+          Tareas diarias, logros y recordatorios que callan en los días de descanso.
+        </li>
+        <li data-en="Optional account to back up your history in the cloud.">
+          Cuenta opcional para respaldar el historial en la nube.
+        </li>
+      </ul>
+
+      <h2 data-en="Technical decisions">
+        Decisiones técnicas
+      </h2>
+
+      <h3 data-en="The phone is the source of truth">
+        El teléfono manda
+      </h3>
+
+      <p data-en="Everything is written to SQLite on the phone first. The app works fully without internet or an account; the cloud is a copy. When syncing, it downloads before uploading, so a phone with stale data can&#x27;t overwrite good progress.">
+        Todo se escribe primero en SQLite, dentro del teléfono. La app funciona completa sin internet y sin cuenta; la nube es una copia. Al sincronizar, primero baja y después sube, para que un teléfono con datos viejos no pise el progreso bueno.
+      </p>
+
+      <h3 data-en="The game rules know nothing about the screen">
+        Las reglas del juego no conocen la pantalla
+      </h3>
+
+      <p data-en="Experience, ranks, streaks and progression are pure TypeScript functions, with no React and no database. That is why they can be tested in seconds and I can tune the balance without breaking the interface.">
+        Experiencia, rangos, rachas y progresión son funciones puras de TypeScript, sin React ni base de datos. Por eso se prueban en segundos y puedo ajustar el balance sin romper la interfaz.
+      </p>
+
+      <h3 data-en="Each account only sees its own data">
+        Cada cuenta solo ve lo suyo
+      </h3>
+
+      <p data-en="The key shipped in the app is public, because it travels inside the installer. What protects the data are Postgres Row Level Security policies, defined on every table and kept in the repository as migrations.">
+        La llave que lleva la app es pública, porque viaja dentro del instalador. Lo que protege los datos son las políticas Row Level Security de Postgres, definidas en cada tabla y guardadas en el repositorio como migraciones.
+      </p>
+
+      <h3 data-en="Rest is never punished">
+        Descansar no se castiga
+      </h3>
+
+      <p data-en="Rest days keep the streak alive, injury mode freezes it with no time limit and daily experience is capped: overtraining earns nothing extra. Those rules have tests that fail if someone removes them.">
+        Los días de descanso sostienen la racha, el modo lesión la congela sin límite y hay un tope diario de experiencia: entrenar de más no rinde más. Esas reglas tienen pruebas que fallan si alguien las quita.
+      </p>
+
+      <h3 data-en="If data is missing, it isn&#x27;t made up">
+        Si falta un dato, no se inventa
+      </h3>
+
+      <p data-en="The app suggests today&#x27;s weight from how hard the last session felt. If you didn&#x27;t log it, it only shows what you did. Same with relative strength: without a weigh-in close to the date of the lift, it isn&#x27;t calculated.">
+        La app propone el peso de hoy a partir del esfuerzo que sentiste la última vez. Si no lo registraste, solo muestra lo que hiciste. Lo mismo con la fuerza relativa: sin un pesaje cercano a la fecha de la marca, no se calcula.
+      </p>
+
+      <h2 data-en="What I learned">
+        Qué aprendí
+      </h2>
+
+      <ul class="bullets">
+        <li data-en-html="&lt;strong&gt;A transaction may not be one.&lt;/strong&gt; In expo-sqlite, passing an &lt;code&gt;async&lt;/code&gt; function to the transaction closed it before the writes finished. It looked fine but protected nothing.">
+          <strong>Una transacción puede no serlo.</strong> En expo-sqlite, pasar una función <code>async</code> a la transacción la cerraba antes de terminar las escrituras. Parecía funcionar, pero no protegía nada.
+        </li>
+        <li data-en-html="&lt;strong&gt;Overwriting a value erases its history.&lt;/strong&gt; Body weight was a single field, so a year-old record was compared with today&#x27;s weight. Now each lift is measured against the weight at that date.">
+          <strong>Sobrescribir un dato borra su historia.</strong> El peso corporal era un solo campo, así que un récord de hace un año se comparaba con el peso de hoy. Ahora cada marca se mide contra el peso de su fecha.
+        </li>
+        <li data-en-html="&lt;strong&gt;Syncing means deciding who loses.&lt;/strong&gt; The hard part wasn&#x27;t uploading data, it was the first link between a phone and an account that both already have history.">
+          <strong>Sincronizar es decidir quién pierde.</strong> Lo difícil no fue subir datos, sino el primer enlace entre un teléfono y una cuenta que ya tienen historia.
+        </li>
+      </ul>
+
+      <h2 data-en="What&#x27;s missing">
+        Qué falta
+      </h2>
+
+      <ul class="bullets">
+        <li data-en-html="&lt;strong&gt;Publishing it.&lt;/strong&gt; It isn&#x27;t on the Play Store yet; the store listing, privacy policy and internal testing are still pending.">
+          <strong>Publicarla.</strong> Todavía no está en Play Store; faltan la ficha de la tienda, la política de privacidad y las pruebas internas.
+        </li>
+        <li data-en-html="&lt;strong&gt;More users.&lt;/strong&gt; The balance of levels and ranks needs testing with people at different fitness levels.">
+          <strong>Más usuarios.</strong> El balance de niveles y rangos necesita probarse con personas de distinta condición física.
+        </li>
+      </ul>
+
+      <h2 data-en="Result">
+        Resultado
+      </h2>
+
+      <p data-en="An Android app with a catalogue of over 100 exercises, 337 automated tests and optional cloud backup. The code is private for now; I&#x27;m happy to walk through it in an interview.">
+        Una app de Android con más de 100 ejercicios en su catálogo, 337 pruebas automáticas y respaldo opcional en la nube. El código es privado por ahora; puedo mostrarlo en una entrevista.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="wrap">
+      <a class="link-arrow" href="dual-app.html" data-en="Next case study: Dual App">Siguiente caso: Dual App
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="link-arrow" href="../#contacto" data-en="Get in touch">Hablemos
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Cristhian Alberto Cruz López</p>
+    <p data-en="Built with HTML, CSS and JavaScript">Hecho con HTML, CSS y JavaScript</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
